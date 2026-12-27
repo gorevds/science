@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
 /-!
-# Proposition 9. Inverting the two margins on every axis
+# Proposition 11. Inverting the two margins on every axis
 
 A size vector has natural entries. The initial arrays vanish on the
 coordinate hyperplanes. At a boundary the predecessor stays at zero.
@@ -141,7 +141,7 @@ theorem all_steps (S : Finset (ι → ℕ)) (H : (ι → ℕ) → R)
     obtain ⟨hi,hl⟩ := List.nodup_cons.mp hn
     rw [List.toFinset_cons,passes,step S H pos _ _ (by simpa using hi),ih hl]
 
-/-- Proposition 9, first formula. The premise boxes is the decomposition
+/-- Proposition 11, first formula. The premise boxes is the decomposition
 of labellings by the size of their exact occupied box, counting the two
 empty margins along every coordinate. -/
 theorem invert (S : Finset (ι → ℕ)) (H F : (ι → ℕ) → R)

@@ -4,7 +4,7 @@ import Grid.SuccinctCostDictionary
 import Grid.SuccinctCostFigure
 
 /-!
-# Proposition 14. End-to-end bounds on explicit DNFs
+# Theorem 16. End-to-end bounds on explicit DNFs
 
 The input format lists cells and signed term supports. The dimension,
 the number of cells, the number of terms and the length of each support

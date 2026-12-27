@@ -11,7 +11,8 @@ import time
 HERE = Path(__file__).resolve().parent
 SAVED = HERE / 'outputs'
 CASES = ('check_tables.py', 'check_windows.py', 'check_grid.py', 'check_differences.py', 'check_extensions.py',
-         'check_wide.py', 'verify_table.py', 'check_dictionary_distance.py', 'check_axes.py')
+         'check_wide.py', 'verify_table.py', 'check_dictionary_distance.py', 'check_axes.py', 'check_refinements.py',
+         'check_invariance.py', 'check_shortest.py', 'check_gap.py', 'check_candidates.py')
 
 
 def main():

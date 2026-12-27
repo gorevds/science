@@ -1,6 +1,6 @@
 import Grid.ComplexityProjection
 
-/-! # Appendix A. A projection from Min-DNF with binary budgets
+/-! # Section 7.3. A projection from Min-DNF with binary budgets
 
 A table block is followed by a little-endian bit string representing the
 threshold. All threshold bits are copied verbatim, including leading zeros.

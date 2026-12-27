@@ -6,7 +6,7 @@ import Grid.ComplexityShiftList
 /-!
 # Appendix A. Recognition by a capped scan and survivor tests
 
-This module imports all Appendix A results. The following statements join
+This module imports the component scan results. The following statements join
 the two scans, the candidate and the interior verification. Traces are
 mathematical observations. A consumer of the streamed ranks retains only
 the hits of the current rank, up to the cap.
@@ -71,7 +71,7 @@ def test (o : Anchor G) (X : Finset G) (f : Finset (Finset G)) (r : Restriction 
     L = T.image (shift A) ∧ H = T.image (shift B) ∧
     ∀ E ∈ middle X A.card (X.card-B.card), E ∈ f ↔ (survivors A B T E X.toList).Nonempty
 
-theorem proposition13_test (o : Anchor G) (hf : ∀ F ∈ f, F ⊆ X) (r : Restriction G) :
+theorem proposition15_test (o : Anchor G) (hf : ∀ F ∈ f, F ⊆ X) (r : Restriction G) :
     test o X f r ↔ Recognized o X f r := by
   rw [← recognition_correct o hf r,test,summary_eq hf,verify]
   dsimp only
@@ -86,14 +86,14 @@ theorem proposition13_test (o : Anchor G) (hf : ∀ F ∈ f, F ⊆ X) (r : Restr
   intro hv
   simp only [middle,mem_toList, mem_filter,mem_powerset,survivors_final hv,and_imp]
 
-theorem proposition13_description (o : Anchor G) (hf : ∀ F ∈ f, F ⊆ X)
+theorem proposition15_description (o : Anchor G) (hf : ∀ F ∈ f, F ⊆ X)
     (r : Restriction G) (ht : test o X f r) :
     let (L,H) := summary X f
     let (A,B,T) := recover o L H
     Valid X A B T ∧ o.loc (A ∪ B) = 0 ∧ r A B T ∧ f = table X A B T ∧
     (plan X f A.card (X.card-B.card)).Nodup ∧
     (plan X f A.card (X.card-B.card)).length = 2^X.card := by
-  obtain ⟨A,B,T,hv,hn,hr,rfl⟩ := (proposition13_test o hf r).mp ht
+  obtain ⟨A,B,T,hv,hn,hr,rfl⟩ := (proposition15_test o hf r).mp ht
   rw [summary_eq hf]
   dsimp only
   rw [recover_table o hv hn]
@@ -115,7 +115,7 @@ variable {f : Finset (Finset (ι → ℤ))} {D : Finset (Term (ι → ℤ))}
 /-- The truth-table test decides exactly the three counted families. -/
 theorem screen_test (mode : Mode) (hf : ∀ F ∈ f, F ⊆ screen n) :
     Scan.test (axes ι) (screen n) f (require n mode) ↔ f ∈ family n mode :=
-  (Scan.proposition13_test _ hf _).trans (normalized_family mode)
+  (Scan.proposition15_test _ hf _).trans (normalized_family mode)
 
 /-- The DNF test decides the same three families at width two. -/
 theorem screen_DNF (mode : Mode) (h : ∀ t ∈ D, t.pos ⊆ screen n ∧ t.neg ⊆ screen n)

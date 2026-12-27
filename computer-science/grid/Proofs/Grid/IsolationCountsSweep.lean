@@ -98,7 +98,7 @@ theorem execute_H (c : R) {n h : ι → ℕ} (hp : ∀ i, 0 < h i) (hh : h ≤ n
   have z : ZeroFaces (fun x : ι → ℕ => c^(∏ i, x i) - 1) := by
     intro x i hx
     simp [prod_zero x i hx]
-  rw [execute_spec _ z hh,proposition9 _ _ hp]
+  rw [execute_spec _ z hh,proposition11 _ _ hp]
 
 theorem execute_G {n h : ι → ℕ} (hp : ∀ i, 0 < h i) (hh : h ≤ n) :
     execute n univ.toList (inputG (∏ i, n i)) h =

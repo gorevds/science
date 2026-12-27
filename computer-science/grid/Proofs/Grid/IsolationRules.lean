@@ -1,7 +1,7 @@
 import Grid.IsolationPatterns
 
 /-!
-# Appendix B. Testing the five membership bits on a normalized rule
+# Supplement to Section 5. Testing the five membership bits on a normalized rule
 -/
 
 namespace Grid.Classes

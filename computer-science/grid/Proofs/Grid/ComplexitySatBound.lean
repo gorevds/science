@@ -1,7 +1,7 @@
 import Grid.ComplexityEliminate
 import Mathlib.Tactic.Ring
 
-/-! # Appendix A. Polynomial size of all intermediate 2-SAT tests
+/-! # Section 7.2. Polynomial size of all intermediate 2-SAT tests
 
 For a width-two input with m clauses, there are at most 2m signed letters.
 They form a fixed alphabet throughout the elimination. Including a blank,

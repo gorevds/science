@@ -1,7 +1,7 @@
 import Grid.IsolationLongWeights
 
 /-!
-# Theorem 10. Patches and searches
+# Theorem 12. Patches and searches
 
 The exact transverse remainders are sums of the nonnegative weights of
 shortened cross-sections. All bounds hold for any selected axis of length
@@ -48,7 +48,7 @@ theorem search_exact (hn : ∀ k, 1 ≤ n k) (i : ι) :
   have he : (n i).toNat = ((n i).toNat - 1)+1 := (Nat.sub_add_cancel hN).symm
   rw [he,longitudinal (show 2*mu (area n i) < 1 by linarith)]
 
-theorem theorem10_ir (hn : ∀ k, 1 ≤ n k) (i : ι) (hN : 2 ≤ (n i).toNat) :
+theorem theorem12_patches_searches (hn : ∀ k, 1 ≤ n k) (i : ι) (hN : 2 ≤ (n i).toNat) :
     ∃ Ei Er : ℚ,
       ((Grid.patches n).card : ℚ) / 2^volume n =
         (1-lam (area n i)^(n i).toNat)/(1-lam (area n i)) + Ei ∧

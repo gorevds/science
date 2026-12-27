@@ -46,7 +46,7 @@ theorem boundary_unique {b : ℕ} (hx : 1 < X.card) (hb : BoundaryBound X b)
 theorem movable_probability (o : Anchor G) (hx : 1 < X.card) :
     ((sample X ∩ good X).card : ℚ) / (sample X).card <
       1 / (1 + 2^(boundary X+1)) := by
-  have h := theorem6 o hx (attained hx).1
+  have h := theorem8 o hx (attained hx).1
   have hp := Nat.zero_lt_of_lt h
   have hq : (0:ℚ) < (sample X).card := by exact_mod_cast hp
   rw [div_lt_div_iff hq (by positivity),one_mul,mul_comm]
@@ -55,7 +55,7 @@ theorem movable_probability (o : Anchor G) (hx : 1 < X.card) :
 theorem boundary_box {ι : Type} [Fintype ι] [DecidableEq ι] {n : ι → ℤ}
     (hn : ∀ i, 1 ≤ n i) (l : ι) (hl : ∀ i, n i ≤ n l) (hx : 1 < volume n) :
     boundary (screen n) = area n l := by
-  obtain ⟨hb,he⟩ := theorem6_boundary hn hl
+  obtain ⟨hb,he⟩ := theorem8_boundary hn hl
   have hx' : 1 < (screen n).card := by rwa [screen_card]
   rw [boundary_unique hx' hb he,screen_card,← area_volume n l,
     Nat.mul_div_cancel_left _ (Int.lt_toNat.mpr (by simpa using hn l))]

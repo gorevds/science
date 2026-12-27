@@ -1,7 +1,7 @@
 import Grid.EstimatesSampleCounts
 import Grid.EstimatesPartial
 
-/-! # Corollary 12. Bounds on the common numerator from actual searches -/
+/-! # Corollary 14. Bounds on the common numerator from actual searches -/
 
 namespace Grid.Estimates
 open Finset
@@ -62,7 +62,7 @@ theorem sample_lower (hn : ∀ i, 1 ≤ n i) (l : Fin d) (hl : ∀ i, n i ≤ n 
     exact (sum_filter_add_sum_filter_not univ (fun i => 1 < n i)
       (fun i => (1/3:ℚ)^area n i)).symm
   have hn' : n ∈ screen n := mem_screen.mpr fun i => ⟨hn i,le_rfl⟩
-  rw [hf,mul_sum,theorem8_g,← add_sum_erase _ _ hn',Nat.cast_add,add_div,add_sub_cancel_left,
+  rw [hf,mul_sum,theorem10_good,← add_sum_erase _ _ hn',Nat.cast_add,add_div,add_sub_cancel_left,
       Nat.cast_sum,sum_div]
   apply le_trans (sum_le_sum (fun i hi => short_lower hn l hl i (mem_filter.mp hi).2))
   rw [← sum_image (f:=fun h => (spanningBlack h:ℚ)/3^volume n)

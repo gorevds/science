@@ -5,9 +5,6 @@ Totals [2, 4, 7]
 8 85.56% 0.1733% 82.13%
 16 99.39% 0.0007595% 99.24%
 Table 2 verified (5 rows).
-Table 3 verified (4 rows).
-Joint membership counts [2, 2, 2, 1, 9, 10, 3, 20, 207] [32, 12, 12, 156, 17592186044204, 54, 376, 340, 18446726481523506430]
-Table 4 verified (9 rows).
 Two by three: 970 200 177 23/792. Six-cell example: 22 64
 N t eta_i eta_r eta_g ratio_g_over_r Gamma normalized_partial normalized_failure
 16 2 3.05168e-05 1.36747e-05 -0.00040598 0.303461 0.303819 1.00004 0.780932
@@ -19,4 +16,4 @@ N t eta_i eta_r eta_g ratio_g_over_r Gamma normalized_partial normalized_failure
 64 2 1.0842e-19 1.73169e-22 -1.43261e-12 0.303819 0.303819 1 0.783203
 64 8 5.4637e-20 2.92167e-31 -9.52585e-12 0.923486 0.923486 1 0.980491
 64 64 5.42101e-20 2.91232e-31 -1.07446e-11 1 1 1 1
-All four tables and numerical examples agree.
+Both tables and the numerical examples agree.

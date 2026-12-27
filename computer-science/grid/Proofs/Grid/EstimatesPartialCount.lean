@@ -25,7 +25,7 @@ theorem term_sum (n : ι → ℤ) :
     (searches (screen n)).card / (3:ℚ)^volume n -
     (fullSearches (screen n)).card / (3:ℚ)^volume n =
       ∑ h ∈ screen n, partialTerm n h := by
-  rw [theorem8_r,theorem8_a,Nat.cast_sum,Nat.cast_sum,sum_div,sum_div,← sum_sub_distrib]
+  rw [theorem10_searches,theorem10_full,Nat.cast_sum,Nat.cast_sum,sum_div,sum_div,← sum_sub_distrib]
   apply sum_congr rfl
   intro h _
   have hp : 1 ≤ (2:ℕ)^places n h := Nat.one_le_iff_ne_zero.mpr (by positivity)

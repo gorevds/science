@@ -1,7 +1,7 @@
 import Grid.IsolationRules
 
 /-!
-# Appendix B. Witnesses on every rectangle of the stated size
+# Supplement to Section 5. Witnesses on every rectangle of the stated size
 -/
 
 namespace Grid.Classes

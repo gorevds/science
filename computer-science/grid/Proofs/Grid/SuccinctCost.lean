@@ -1,7 +1,7 @@
 import Grid.ComplexityScreens
 
 /-!
-# Proposition 14. A polynomial list of candidate searches
+# Theorem 16. A polynomial list of candidate searches
 
 Take one positive support and one negative support from the input DNF.
 The allowed shifts are exactly those displacements at which each shifted

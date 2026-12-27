@@ -2,7 +2,7 @@ import Grid.Recovery
 import Mathlib.Tactic.Abel
 
 /-!
-# Appendix A. Proposition 13, reconstruction and validation
+# Appendix A. Proposition 15, reconstruction and validation
 
 The two families of extremes determine a candidate without sorting. For each
 nonempty colour, the origins of the copies are the same translate of the

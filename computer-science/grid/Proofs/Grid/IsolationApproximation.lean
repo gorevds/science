@@ -2,7 +2,7 @@ import Grid.Shapes
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
-# Appendix B. Approximation by a dictionary of whole figures
+# Section 7.3. Approximation by a dictionary of whole figures
 
 A ranking is specified by its cut rather than by a tie-breaking order.
 With budget r the selected set consists of min(r,k) largest positive gains.

@@ -1,6 +1,6 @@
 import Grid.ComplexitySatBound
 
-/-! # Appendix A. Composing the width-two decision procedures
+/-! # Section 7.2. Composing the width-two decision procedures
 
 The counts include every attempted SAT test, even if an earlier test
 already witnesses failure. At most n² cell pairs are needed

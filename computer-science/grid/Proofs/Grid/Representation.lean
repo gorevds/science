@@ -11,7 +11,7 @@ def hullWeight (n : ι → ℤ) (D : Finset (ι → ℤ)) :=
 theorem good_mass (n : ι → ℤ) :
     ((good (screen n)).card : ℚ) / 3^volume n =
       ∑ D ∈ shapes (axes ι) (screen n), hullWeight n D := by
-  rw [proposition7_good (axes ι),Nat.cast_sum,sum_div]
+  rw [window_count_good (axes ι),Nat.cast_sum,sum_div]
   refine sum_congr rfl fun D hd => ?_
   obtain ⟨hne,_,hf⟩ := mem_shapes.mp hd
   rw [double_fits hne hf,hullWeight,weight,box_card,one_pow,one_mul]
@@ -86,7 +86,7 @@ theorem both_black (hn : ∀ j, 1 ≤ n j) {s : ℕ} (hN : (n i).toNat = s+1) :
   rw [good_mass,← slab_total hn hN]
   exact ⟨hc.1,hc.2.trans (two_errors hw (hb 0 (zero_box hn)) (hb _ hu))⟩
 
-theorem theorem10_g (hn : ∀ j, 1 ≤ n j) (i : ι) (hN : 2 ≤ (n i).toNat) :
+theorem theorem12_good (hn : ∀ j, 1 ≤ n j) (i : ι) (hN : 2 ≤ (n i).toNat) :
     |((good (screen n)).card : ℚ) / 3^volume n -
       (1-rho (area n i))^2 / (1-mu (area n i))| ≤ 2*beta^(n i).toNat := by
   obtain ⟨s,e⟩ := Nat.exists_eq_succ_of_ne_zero (show (n i).toNat ≠ 0 by omega)

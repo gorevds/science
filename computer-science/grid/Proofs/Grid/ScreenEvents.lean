@@ -69,7 +69,7 @@ theorem lower_events (hn : ∀ j, 1 ≤ n j) (l : Fin d) (hl : ∀ j, n j ≤ n 
     (fun _ hd => mem_powerset.mpr (shape_in_box hd)) (lower_union n l)
   simp only [Fintype.card_fin,show (2:ℚ)+1 = 3 by norm_num,weight,one_pow,mul_one,
     box_card,← sum_div] at h
-  simp only [counts,proposition7_full (axes (Fin d)),Nat.cast_sum,Nat.cast_pow,Nat.cast_ofNat]
+  simp only [counts,window_count_full (axes (Fin d)),Nat.cast_sum,Nat.cast_pow,Nat.cast_ofNat]
   exact h
 
 theorem black_events (hn : ∀ j, 1 ≤ n j) (l : Fin d) (hl : ∀ j, n j ≤ n l)

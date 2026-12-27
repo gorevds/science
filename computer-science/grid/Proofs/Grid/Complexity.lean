@@ -4,7 +4,7 @@ import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.BigOperators
 
 /-!
-# Appendix A. Row searches and dictionaries
+# Section 7. Row searches and dictionaries
 
 Rows are indexed from 0. A mask is a partial assignment on natural offsets with
 a prescribed first cell. An allowed start implies that every prescribed cell

@@ -1,7 +1,7 @@
 import Grid.Selection
 import Grid.IsolationRow
 
-/-! Appendix B. Charges for the row and dictionary examples. -/
+/-! Sections 5.2 and 7.3. Charges for the row and dictionary examples. -/
 namespace Grid
 open Finset
 namespace Approximation

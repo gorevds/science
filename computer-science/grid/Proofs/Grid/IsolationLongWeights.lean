@@ -25,7 +25,7 @@ theorem dual_twice (n h : ι → ℤ) : n-(n-h+1)+1 = h := by
 theorem dual_sum (n : ι → ℤ) :
     (searches (screen n)).card =
       ∑ h ∈ screen n, H 2 (n-h+1) * (3^volume h - 1) := by
-  rw [theorem8_dual]
+  rw [theorem10_dual]
   apply sum_bij (fun h _ => n-h+1)
   · exact fun _ hh => dual_mem hh
   · intro h _ h' _ e
@@ -41,7 +41,7 @@ def searchWeight (n h : ι → ℤ) : ℚ :=
 
 theorem patch_total (n : ι → ℤ) :
     ((Grid.patches n).card : ℚ) / 2^volume n = ∑ h ∈ screen n, patchWeight n h := by
-  rw [theorem8_i,Nat.cast_sum,Finset.sum_div]
+  rw [theorem10_patches,Nat.cast_sum,Finset.sum_div]
   exact sum_congr rfl fun h _ => by simp [patchWeight]
 
 theorem search_total (n : ι → ℤ) :

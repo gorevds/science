@@ -3,7 +3,7 @@ import Grid.IsolationDNF
 import Grid.Dictionary
 
 /-!
-# Appendix A. Proposition 14, candidate from a succinct DNF
+# Section 7.2. Theorem 16, candidate from a succinct DNF
 
 A cleaned finite DNF is a set of consistent terms with both supports in X.
 The empty DNF, constant-one term and a missing colour are allowed. The

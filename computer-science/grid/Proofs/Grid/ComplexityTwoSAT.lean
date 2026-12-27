@@ -1,7 +1,7 @@
 import Grid.ComplexityDNF
 
 /-!
-# Appendix A. Proposition 14, reductions to 2-SAT
+# Section 7.2. Theorem 16, reductions to 2-SAT
 
 A clause is represented by its falsifying assignment. A forbidden term of
 width at most two is a 2-CNF clause with repeated literals allowed. Variables

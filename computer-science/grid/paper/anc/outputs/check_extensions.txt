@@ -3,7 +3,7 @@ Window ((0, 0), (0, 1), (1, 0))  R=34  S=22
 Window ((0, 1), (1, 0), (1, 1), (2, 0), (2, 1))  R=326  S=210
 Window ((0, 0), (0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1), (2, 2))  R=7310  S=6370
 Cyclic all-black searches, lengths 1 through 7
-Proposition 15, interior sizes 0 to 4, S, R and I: 2 4 16 256 65536 total 65814
+Proposition 17, interior sizes 0 to 4, full searches, arbitrary searches and patches: 2 4 16 256 65536 total 65814
 Cover targets 276 DNF reduction cases 278 positive row tables surviving the pretest 5870
 Mean reads, n=5: 8.691370
 Mean reads, n=6: 8.838148

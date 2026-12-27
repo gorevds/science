@@ -104,7 +104,7 @@ def L (c : ℤ) (n : ι → ℤ) :=
 theorem lower_counts (n : ι → ℤ) (i : ι) :
     ((figures (axes ι) (screen n)).card : ℤ) = L 2 n ∧
     ((fullSearches (screen n)).card : ℤ) = L 3 n := by
-  rw [proposition7_figures,proposition7_full (axes ι)]
+  rw [window_count_figures,window_count_full (axes ι)]
   constructor
   · simpa only [meets_all n i,one_pow,sum_const,nsmul_eq_mul,mul_one,avoids_card,L,
       show (1:ℤ)+1 = 2 by norm_num] using formula 1 (box n) univ

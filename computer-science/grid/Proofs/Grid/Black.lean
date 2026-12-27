@@ -104,7 +104,7 @@ theorem good_as_union (o : Anchor G) (X : Finset G) :
     obtain ⟨B,h,rfl⟩ := (mem_whites (full_choice ha) na).mp hh
     exact ⟨⟨_,_,_,h,rfl⟩,(theorem4_simple o h).mpr ⟨na,rfl⟩⟩
 
-theorem proposition7_good (o : Anchor G) (X : Finset G) :
+theorem window_count_good (o : Anchor G) (X : Finset G) :
     (good X).card = ∑ A ∈ shapes o X, 2^((fits X (fits X A)).card - A.card) := by
   rw [good_as_union o,card_biUnion (fun _ ha _ hp hne =>
     disj_whites ha hp (full_choice ha) (full_choice hp) (Or.inl hne))]
@@ -132,7 +132,7 @@ theorem figure_inter (ha : A ∈ shapes o X) (hp : P ∈ shapes o X)
   subst b
   simpa using (shift_eq_iff.mp e).symm
 
-theorem proposition7_figures (o : Anchor G) (X : Finset G) :
+theorem window_count_figures (o : Anchor G) (X : Finset G) :
     (figures o X).card = (shapes o X).card := by
   apply card_image_of_injOn
   intro A ha P hp e

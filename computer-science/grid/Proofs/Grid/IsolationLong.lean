@@ -198,7 +198,7 @@ theorem rod_sum (i : ι) (j : ℕ) (f : ℕ → ℕ) :
       (mem_sdiff.mp (mem_powerset.mp hd hy)).2 hx
     rw [card_union_of_disjoint dis,show E.card = _ from ends_card i j]
 
-/-- Row formula from Appendix B, including singleton rows. -/
+/-- Row formula from Section 5.2, including singleton rows. -/
 theorem H_rod (i : ι) (j c : ℕ) (hc : 1 ≤ c) :
     H c (rod i j) = if j = 0 then c-1 else (c-1)^2 * c^(j-1) := by
   let E : Finset (ι → ℤ) := {0,rod i j - 1}

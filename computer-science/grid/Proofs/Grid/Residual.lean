@@ -1,6 +1,6 @@
 import Grid.Uniform
 
-/-! The two errors in Theorem 10 are cardinalities of subfamilies
+/-! The two errors in Theorem 12 are cardinalities of subfamilies
 of distinct functions after undoing the normalization. -/
 namespace Grid.Longitudinal
 open Finset
@@ -142,8 +142,8 @@ theorem concrete_errors (hn : ∀ j, 1 ≤ n j) (i : ι) (hN : 2 ≤ (n i).toNat
   have hi := Estimates.transverse_rectangles hN _ (patch_majorant n)
   have hr := Estimates.transverse_rectangles hN _ (search_majorant n)
   rw [patch_card,spread_card]
-  exact ⟨theorem10_v hn i hN,patch_exact hn i,theorem10_a hn i hN,
-    search_exact hn i,theorem10_g hn i hN,⟨hi.1,hi.2⟩,⟨hr.1,hr.2⟩,
+  exact ⟨theorem12_figures hn i hN,patch_exact hn i,theorem12_full hn i hN,
+    search_exact hn i,theorem12_good hn i hN,⟨hi.1,hi.2⟩,⟨hr.1,hr.2⟩,
     fun ht => ⟨Estimates.transverse_row n i ht _,Estimates.transverse_row n i ht _⟩⟩
 
 end Grid.Longitudinal

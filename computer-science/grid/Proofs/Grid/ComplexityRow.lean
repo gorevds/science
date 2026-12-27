@@ -1,7 +1,7 @@
 import Grid.ComplexityScreens
 import Grid.ComplexityClasses
 
-/-! # Appendix A. Row addresses inside the integer lattice
+/-! # Section 7. Row addresses inside the integer lattice
 
 The single coordinate is indexed by Unit. Cells and starts of the grid
 are one-based. Row variables and template offsets are zero-based.

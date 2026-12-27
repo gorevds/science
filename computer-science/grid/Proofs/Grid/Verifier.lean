@@ -1,7 +1,7 @@
 import Grid.VerifierFormula
 
 /-!
-# Appendix A, Proposition 15. Checking a dictionary witness
+# Section 7.3, Proposition 17. Checking a dictionary witness
 
 The fixed-screen, fixed-length Boolean formula has arbitrary data bits
 for the whole truth table, binary budget and witness. Formula size counts
@@ -80,7 +80,7 @@ theorem witness_size (X : Finset G) (k : ℕ) :
     _ = 2*m^2+m^3 := by unfold width; ring
 
 /-- Both shift conventions and all nonempty finite screens with an anchor. -/
-theorem proposition15_verifier (o : Anchor G) (hx : X.Nonempty) (full : Bool)
+theorem proposition17_verifier (o : Anchor G) (hx : X.Nonempty) (full : Bool)
     (b : Fin k → Bool) (f : Address X → Bool) :
     let m := 2^X.card + k
     (Certificate.Dictionary X full

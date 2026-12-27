@@ -1,6 +1,6 @@
 import Grid.ComplexityRelation
 
-/-! # Appendix A. Row rules and normalized one-dimensional grids -/
+/-! # Section 7. Row rules and normalized one-dimensional grids -/
 namespace Grid.Complexity.Row
 open Finset
 variable {n : ℕ} {u : Point} {A B T : Finset Point}

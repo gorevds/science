@@ -1,7 +1,7 @@
 import Grid.ComplexityRowRule
 import Grid.ComplexityHardness
 
-/-! # Appendix A. The 3-CNF gadget as a grid DNF
+/-! # Section 7.2. The 3-CNF gadget as a grid DNF
 
 A literal is negated by requiring the opposite bit at its one-based address.
 Repeated literals merge. A contradictory conjunction may be deleted.

@@ -13,10 +13,10 @@ noncomputable def counts (n : ι → ℤ) : Counts where
   r := ((searches (screen n)).card : ℚ) / 3^volume n
   g := ((good (screen n)).card : ℚ) / 3^volume n
 
-theorem theorem10 (hn : ∀ j, 1 ≤ n j) (i : ι) (hN : 2 ≤ (n i).toNat) :
+theorem theorem12 (hn : ∀ j, 1 ≤ n j) (i : ι) (hN : 2 ≤ (n i).toNat) :
     ∃ Ei Er, Uniform (n i).toNat (area n i) (counts n) Ei Er := by
-  obtain ⟨Ei,Er,hi,hr,hi₀,hi₁,hr₀,hr₁,row⟩ := Longitudinal.theorem10_ir hn i hN
-  exact ⟨Ei,Er,theorem10_v hn i hN,hi,theorem10_a hn i hN,hr,theorem10_g hn i hN,
+  obtain ⟨Ei,Er,hi,hr,hi₀,hi₁,hr₀,hr₁,row⟩ := Longitudinal.theorem12_patches_searches hn i hN
+  exact ⟨Ei,Er,theorem12_figures hn i hN,hi,theorem12_full hn i hN,hr,theorem12_good hn i hN,
     ⟨hi₀,hi₁⟩,⟨hr₀,hr₁⟩,row⟩
 
 end Grid

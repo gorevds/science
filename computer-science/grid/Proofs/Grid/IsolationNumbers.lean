@@ -4,7 +4,7 @@ import Grid.IsolationRow
 import Grid.EstimatesSampleCounts
 
 /-!
-# Appendix B and Section 4. Reproducible small exact counts
+# Sections 4 and 5. Reproducible small exact counts
 
 Fix the order of two differences so that their values reduce entirely by
 arithmetic. All computations here use the kernel's ordinary reduction.
@@ -67,7 +67,7 @@ def gc (h : Bool → ℤ) :=
 theorem hc_eq (c : ℕ) (h1 : 1 ≤ c) {h : Bool → ℤ} (hh : h ∈ screen twoThree) :
     Grid.H c h = hc c h := by
   have key := congrArg Int.toNat (same_H c h1 hh)
-  rw [Int.toNat_natCast,← proposition9 _ _ (pos_lengths hh),bool_order] at key
+  rw [Int.toNat_natCast,← proposition11 _ _ (pos_lengths hh),bool_order] at key
   simp only [Fintype.prod_bool] at key
   exact key.symm
 
@@ -111,24 +111,24 @@ theorem six_shapes (f : (Bool → ℤ) → ℕ) :
 
 
 theorem figures_23 : (figures (axes Bool) (screen twoThree)).card = 44 := by
-  rw [theorem8_v]
+  rw [theorem10_figures]
   refine Eq.trans (sum_congr rfl fun _ hh => hc_eq 2 (by decide) hh) ?_
   rw [six_shapes]
   decide
 
 theorem patches_23 : (patches twoThree).card = 98 := by
-  rw [theorem8_i,six_shapes]
+  rw [theorem10_patches,six_shapes]
   simp only [volume,Fintype.prod_bool]
   decide
 
 theorem full_23 : (fullSearches (screen twoThree)).card = 630 := by
-  rw [theorem8_a]
+  rw [theorem10_full]
   refine Eq.trans (sum_congr rfl fun _ hh => hc_eq 3 (by decide) hh) ?_
   rw [six_shapes]
   decide
 
 theorem searches_23 : (searches (screen twoThree)).card = 970 := by
-  rw [theorem8_r]
+  rw [theorem10_searches]
   refine Eq.trans (sum_congr rfl fun h hh => congrArg
     (fun z => z * (2^places twoThree h - 1)) (hc_eq 3 (by decide) hh)) ?_
   rw [six_shapes]
@@ -136,7 +136,7 @@ theorem searches_23 : (searches (screen twoThree)).card = 970 := by
   decide
 
 theorem representable_23 : (good (screen twoThree)).card = 200 := by
-  rw [theorem8_g]
+  rw [theorem10_good]
   refine Eq.trans (sum_congr rfl fun _ hh => gc_eq hh) ?_
   rw [six_shapes]
   decide
@@ -193,14 +193,14 @@ theorem counts_rectangle {ι : Type} [Fintype ι] [DecidableEq ι] {n : ι → �
   dsimp only [Family.b,Family.g,rectangle]
   rw [good_eq,card_dictionaries,card_universe,screen_card]
 
-theorem table23 :
+theorem twoByThreeCounts :
     tableCounts (rectangle (n:=twoThree) pos) =
       (32,12,12,156,2^44-212,54,376,340,2^64-2^44-770) := by
   rw [counts_rectangle,figures_23,patches_23,full_23,searches_23,
     representable_23,both_23,six]
   rfl
 
-theorem table3 {ι : Type} [Fintype ι] [DecidableEq ι] (i : ι) :
+theorem threeCellCounts {ι : Type} [Fintype ι] [DecidableEq ι] (i : ι) :
     tableCounts (rectangle (n:=Longitudinal.rod i 2) (Row.pos i 2)) =
       (2,2,2,1,9,10,3,20,207) := by
   rw [counts_rectangle,Row.figures_count,Row.patches_count,Row.full_count,Row.search_count,

@@ -3,7 +3,7 @@ import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Prod
 
 /-!
-# Appendix A. Proposition 14, reduction from unsatisfiability of 3-CNF
+# Section 7.2. Theorem 16, reduction from unsatisfiability of 3-CNF
 
 The input has m variables and k clauses. Each literal is a cell and its
 satisfying bit. Repeating literals permits clauses of length one or two.

@@ -50,7 +50,7 @@ theorem information_limit :
   apply geometric_limit_full (n₀:=2) (by norm_num : (0:ℚ) < 1)
     (by norm_num : (0:ℚ) ≤ 1/2) (by norm_num)
   intro k hk
-  obtain ⟨_,_,u⟩ := theorem10 (n:=a k) (hn k hk) (l k) (by rw [hN k hk]; exact hk)
+  obtain ⟨_,_,u⟩ := theorem12 (n:=a k) (hn k hk) (l k) (by rw [hN k hk]; exact hk)
   rw [hN k hk, ht k hk] at u
   rw [one_mul,abs_le]
   exact ⟨u.figures.1,u.figures.2.trans (by positivity)⟩

@@ -64,12 +64,12 @@ theorem chain_transfer {R : Realization} {K : Problem → Prop} (h : Realizes A 
   obtain ⟨u,t,hu,ht⟩ := hq S hs
   exact ⟨_,_,Chain.next hu h,append_polynomial h u t ht⟩
 
-theorem proposition14_hardness {R : Realization} {K : Problem → Prop}
+theorem theorem16_hardness {R : Realization} {K : Problem → Prop}
     (base : Hard (chained R) K clauseInput) (mode : Option Mode) :
     Hard (chained R) K (clauseOutput mode) :=
   chain_transfer (uniform14 mode) base
 
-theorem proposition15_hardness {R : Realization} {K : Problem → Prop}
+theorem proposition17_hardness {R : Realization} {K : Problem → Prop}
     (base : Hard (chained R) K tableInput) (full : Bool) :
     Hard (chained R) K (tableOutput full) :=
   chain_transfer (uniform15 full) base

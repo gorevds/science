@@ -58,7 +58,7 @@ theorem Close.mono {c : Counts} {b b' : ℚ} (h : Close c b) (hb : b ≤ b') : C
 theorem close_grid {b : ℚ} (hn : ∀ i, 1 ≤ n i) (l : ι) (hN : 2 ≤ (n l).toNat)
     (hv : 1 - (counts n).v ≤ b) (hg : 1 - (counts n).g ≤ b)
     (hi : (counts n).i ≤ 1+b) (hr : (counts n).r ≤ 1+b) : Close (counts n) b := by
-  obtain ⟨Ei,Er,H⟩ := theorem10 (n:=n) hn l hN
+  obtain ⟨Ei,Er,H⟩ := theorem12 (n:=n) hn l hN
   have ht := area_pos (show n ∈ screen n from mem_screen.mpr fun i => ⟨hn i,le_rfl⟩) l
   have ha := H.full.2
   have hv' := H.figures.2
@@ -115,7 +115,7 @@ theorem good_lower {N t : ℕ} {c : Counts} {Ei Er : ℚ} (ht : 1 ≤ t)
 theorem close_long (hn : ∀ i, 1 ≤ n i) (l : ι) (hN : 2 ≤ (n l).toNat)
     (htN : area n l ≤ (n l).toNat) : Close (counts n) (23*rho (area n l)) := by
   have ht := area_pos (show n ∈ screen n from mem_screen.mpr fun i => ⟨hn i,le_rfl⟩) l
-  obtain ⟨_,_,u⟩ := theorem10 (n:=n) hn l hN
+  obtain ⟨_,_,u⟩ := theorem12 (n:=n) hn l hN
   have hl (t : ℕ) : lam t ≤ rho t :=
     pow_le_pow_left (by norm_num) (by norm_num [beta]) _
   have hb : beta^(n l).toNat ≤ rho (area n l) :=

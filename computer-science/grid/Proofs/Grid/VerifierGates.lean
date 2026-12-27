@@ -2,7 +2,7 @@ import Grid.ComplexityCertificate
 import Grid.ComplexityTableCopy
 
 /-!
-# Appendix A. A finite Boolean formula model for dictionary verification
+# Section 7.3. A finite Boolean formula model for dictionary verification
 
 The shape of the screen and input lengths determine the wiring. Every
 constant, bit read and fan-in two Boolean operation costs one. A quantified

@@ -57,7 +57,7 @@ theorem two_guards (P Q : Prop) [Decidable P] [Decidable Q] {α : Type} (x : α)
 theorem recognize_success (o : Anchor G) (hf : ∀ F ∈ f, F ⊆ X) (r : Restriction G) :
     (recognize o X f r).isSome = true ↔ Recognized o X f r := by
   classical
-  rw [← Scan.proposition13_test o hf r,recognize,buffers_eq hf,Scan.test]
+  rw [← Scan.proposition15_test o hf r,recognize,buffers_eq hf,Scan.test]
   generalize Scan.summary X f = C
   obtain ⟨L,H⟩ := C
   dsimp only

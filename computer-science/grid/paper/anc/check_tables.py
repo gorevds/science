@@ -1,4 +1,4 @@
-"""Recompute the four tables and numerical examples in the supplied TeX source."""
+"""Recompute the two tables and numerical examples in the supplied TeX source."""
 from fractions import Fraction
 from itertools import product
 from math import isqrt, prod
@@ -23,8 +23,8 @@ def clean(text):
 
 def tables(source):
     blocks = re.findall(r'\\begin\{tabular\}.*?\\midrule(.*?)\\bottomrule', source, re.S)
-    if len(blocks) != 4:
-        raise ValueError(f'Expected four tables in main.tex, found {len(blocks)}')
+    if len(blocks) != 2:
+        raise ValueError(f'Expected two tables in main.tex, found {len(blocks)}')
     return [[[clean(cell) for cell in row.split('&')] for row in block.split(r'\\') if row.strip()]
             for block in blocks]
 
@@ -79,50 +79,12 @@ def squares(rows):
     compare(2, rows, expected)
 
 
-def classes(rows):
-    expected = []
-    for name, label in zip(('Whole figure', 'Rectangular patch', 'Arbitrary mask',
-                            'Template with specified shifts'), 'VISR'):
-        rule = r'\mathcal ' + label
-        expected.append([name, rule + ('_X' if label == 'R' else ''), r'\mathcal M' + rule])
-    variants = ('Black support', 'Box and colours', 'Mask and colours', 'Mask, colours and shifts')
-    compare(3, rows, [row + [variant] for row, variant in zip(expected, variants)])
-
-
-def classify(shape):
-    v, i, a, r, g, b, _ = finite(shape)
-    m, u = 2**v, 2**(2**prod(shape))
-    return [b, v-b, v-b, g-v, m-v-g+b, i-v, a-g-i+v, r-a, u-m-r+g]
-
-
-def patterns(rows):
-    bits = '11111 11000 01111 01011 01000 00111 00011 00001 00000'.split()
-    formulas = ['b', 'v-b', 'v-b', 'g-v', 'm-v-g+b', 'i-v', 'a-g-i+v', 'r-a', 'u-m-r+g']
-    minima = [next(n for n in range(1, 4) if classify((n,))[j]) for j in range(len(bits))]
-    small = classify((3,))
-    values = classify((2, 3))
-    assert small == [2, 2, 2, 1, 9, 10, 3, 20, 207]
-    assert sum(values) == 2**64
-    print('Joint membership counts', small, values)
-    v = finite((2, 3))[0]
-    formatted = list(map(str, values))
-    formatted[4] = f'2^{v}-{2**v-values[4]}'
-    formatted[8] = f'2^64-2^{v}-{2**64-2**v-values[8]}'
-    expected = []
-    for key, expression, minimum, count in zip(bits, formulas, minima, formatted):
-        label = ''.join(r'\mathsf ' + c if c.isalpha() else c for c in expression)
-        expected.append([key, label, minimum, count])
-    if any(len(row) != 5 or not row[2] for row in rows):
-        raise ValueError('Table 4 needs a witness in each row.')
-    compare(4, [row[:2] + row[3:] for row in rows], expected)
-
-
 def numerical_examples(source):
     v, i, a, r, g, b, G = finite((2, 3))
     assert (v, i, a, r, g, b, G) == (44, 98, 630, 970, 200, 32, 177)
     words = list(product('01', repeat=6))
     accepted = sum(any(w[j] == w[j+2] == '1' and w[j+3] == '0' for j in range(3)) for w in words)
-    claims = [fr'\mathsf r={r}', fr'\mathsf g={g}', f'G_X={G}', f'{accepted} of the {len(words)}']
+    claims = [fr's_X={r}', fr'g_X={g}', f'g_{{X,1}}={G}', f'{accepted} of the {len(words)}']
     text = clean(source)
     numerator, denominator = g-G, r-G-1
     bound = 1 + 2**(2+1)
@@ -139,15 +101,13 @@ def numerical_examples(source):
 
 def check_source(source):
     source = re.sub(r'(?<!\\)%[^\n]*', '', source)
-    first, second, third, fourth = tables(source)
+    first, second = tables(source)
     examples(first)
     squares(second)
-    intro = source.split(r'\label{sec:2}', 1)[0]
+    intro = source.split(r'\label{sec:recovery}', 1)[0]
     percentages = re.findall(r'\d+(?:\.\d+)?\\%', intro)
-    if percentages[:2] != second[3][1:3]:
+    if percentages != second[3][1:]:
         raise ValueError('The introductory percentages disagree with the 16 by 16 row of Table 2.')
-    classes(third)
-    patterns(fourth)
     numerical_examples(source)
 
 
@@ -184,4 +144,4 @@ if __name__ == '__main__':
         raise SystemExit('Missing ../main.tex. Keep the TeX source alongside the ancillary directory.')
     check_source(tex.read_text(encoding='utf-8'))
     rectangles()
-    print('All four tables and numerical examples agree.')
+    print('Both tables and the numerical examples agree.')

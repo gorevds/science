@@ -1,6 +1,6 @@
 import Grid.IsolationApproximation
 
-/-! Appendix B. A greedy realization of the ranking, even when the binary
+/-! Section 7.3. A greedy realization of the ranking, even when the binary
 budget is much larger than the truth table. Each scan compares the current
 maximum with the remaining values. Ties follow the chosen enumeration. -/
 namespace Grid.Approximation

@@ -184,14 +184,14 @@ theorem family_masks (o : Anchor G) (X : Finset G) (b : Bool) :
     subst b
     exact mem_singleton.mp ht
 
-theorem proposition7_search (o : Anchor G) (X : Finset G) :
+theorem window_count_search (o : Anchor G) (X : Finset G) :
     (searches X).card = ∑ D ∈ shapes o X, 2^D.card * (2^(fits X D).card - 1) := by
   have e := family_masks o X false
   simp only [Bool.false_eq_true, if_false] at e
   rw [e, card_biUnion (fun _ hd _ he hne => mask_disjoint hd he hne false)]
   exact sum_congr rfl fun D hd => card_mask hd false
 
-theorem proposition7_full (o : Anchor G) (X : Finset G) :
+theorem window_count_full (o : Anchor G) (X : Finset G) :
     (fullSearches X).card = ∑ D ∈ shapes o X, 2^D.card := by
   have e := family_masks o X true
   simp only [if_true] at e

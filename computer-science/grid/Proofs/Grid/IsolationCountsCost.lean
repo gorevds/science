@@ -1,7 +1,7 @@
 import Grid.IsolationCountsScreen
 
 /-!
-# Proposition 9. Arithmetic accounting on the positive table
+# Proposition 11. Arithmetic accounting on the positive table
 
 The model counts arithmetic operations on integers. A level visit costs
 three operations per updated cell by the stencil identity. Array lookup,

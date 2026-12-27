@@ -158,7 +158,7 @@ def Gcount (h : ι → ℕ) : ℕ :=
 
 /-- The finite difference identity, including evaluation at nonintegral c.
 The sum over supports uses the polynomial weight of the manuscript. -/
-theorem proposition9 (c : R) (h : ι → ℕ) (pos : ∀ i, 0 < h i) :
+theorem proposition11 (c : R) (h : ι → ℕ) (pos : ∀ i, 0 < h i) :
     passes univ.toList (fun x => c ^ (∏ i, x i) - 1) h = H c h := by
   let D := shapes (axes ι) (box h)
   let S := insert h (D.image extent)
@@ -195,7 +195,7 @@ theorem scale_term (b m : ℕ) (hm : m ≤ b) :
 
 /-- The factor 2 to the volume changes each spanning black support's
 weight to the exact number of white/free choices on its complement. -/
-theorem proposition9_black (h : ι → ℕ) :
+theorem proposition11_black (h : ι → ℕ) :
     (Gcount h : ℚ) = (2:ℚ) ^ (∏ i, h i) * H (3/2 : ℚ) h := by
   unfold Gcount H
   rw [← box_card,Nat.cast_sum,mul_sum]

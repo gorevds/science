@@ -1,7 +1,7 @@
 import Grid.IsolationWitnesses
 
 /-!
-# Appendix B. Sharpness of the minimum sizes in the membership table
+# Supplement to Section 5. Sharpness of the minimum sizes in the membership table
 -/
 
 namespace Grid.Classes

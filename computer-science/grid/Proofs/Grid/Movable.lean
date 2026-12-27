@@ -1,6 +1,6 @@
 import Grid.Black
 
-/-! Theorem 6 as a strict inequality of cardinalities, without division.
+/-! Theorem 8 as a strict inequality of cardinalities, without division.
 All samples below are sets of distinct truth tables. -/
 namespace Grid
 open Finset
@@ -169,7 +169,7 @@ theorem group_bound (ha : A ∈ shapes o X) (hl : 1 < (fits X A).card)
   rw [card_whites ha (full_choice ha),pow_succ,mul_comm (2^b),mul_assoc,← pow_add]
   exact Nat.mul_le_mul hl (Nat.pow_le_pow_right (by decide) (by omega))
 
-theorem theorem6 (o : Anchor G) (hx : 1 < X.card) {b : ℕ} (hb : BoundaryBound X b) :
+theorem theorem8 (o : Anchor G) (hx : 1 < X.card) {b : ℕ} (hb : BoundaryBound X b) :
     (1 + 2^(b+1)) * (sample X ∩ good X).card < (sample X).card := by
   rw [good_movable o,mul_sum]
   exact lt_of_le_of_lt (sum_le_sum (fun _ h =>

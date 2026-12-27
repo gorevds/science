@@ -1,7 +1,7 @@
 import Grid.ComplexityGuard
 
 /-!
-# Appendix A. Certificate length and the patch case
+# Section 7.3. Certificate length and the patch case
 
 The cardinal bound uses *all* assignments. Certificates are indexed by
 exactly their number of rules. No padding assumption is needed.
@@ -117,7 +117,7 @@ theorem Rule.patch_singleton (p : Rule (m+2) .I)
   | none => exact (hc (by simpa [Rule.term] using he)).elim
   | some b => exact (hsx i _ he).trans (hty i _ he).symm
 
-theorem proposition15_patch (f : FunctionOn m) (k : ℕ) :
+theorem proposition17_patch (f : FunctionOn m) (k : ℕ) :
     Dictionary .I (guarded f) k ↔ ones f ≤ k := by
   classical
   rw [← ones_guarded]

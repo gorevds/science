@@ -61,7 +61,7 @@ theorem active_v (hn : ∀ i, 1 ≤ n i) (l : ι)
   have hu := active_loss hn l hl hN (by norm_num : (0:ℚ) ≤ 1) (by norm_num : (0:ℚ) ≤ 1)
     (by norm_num) (by norm_num [beta])
   have hs : H 2 n ≤ (figures (axes ι) (screen n)).card := by
-    rw [theorem8_v]
+    rw [theorem10_figures]
     exact single_le_sum (f:=H 2) (fun _ _ => Nat.zero_le _)
       (mem_screen.mpr fun i => ⟨hn i,le_rfl⟩)
   have hd := div_le_div_of_nonneg_right (Nat.cast_le (α:=ℚ) |>.mpr hs)
@@ -76,7 +76,7 @@ theorem active_g (hn : ∀ i, 1 ≤ n i) (l : ι)
   have hu := active_loss hn l hl hN (by norm_num : (0:ℚ) ≤ 1) (by norm_num : (0:ℚ) ≤ 2)
     (by norm_num) (by norm_num [beta])
   have hs : spanningBlack n ≤ (good (screen n)).card := by
-    rw [theorem8_g]
+    rw [theorem10_good]
     exact single_le_sum (f:=spanningBlack) (fun _ _ => Nat.zero_le _)
       (mem_screen.mpr fun i => ⟨hn i,le_rfl⟩)
   have hd := div_le_div_of_nonneg_right (Nat.cast_le (α:=ℚ) |>.mpr hs)

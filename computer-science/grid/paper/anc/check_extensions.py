@@ -217,7 +217,7 @@ def rectangle(sides):
     d, size, longest = len(sides), prod(sides), sides[0]
     t = size//longest
     beta, lam, mu = F(2, 3), F(1, 2**t), F(1, 3**t)
-    c = 20
+    c = 4
     whole = patches = full = all_r = good = axis = 0
     full_sections = reduced_patches = mixed_shifts = 0
     for h in product(*(range(1, n+1) for n in sides)):
@@ -308,7 +308,7 @@ def main():
     print("Cyclic all-black searches, lengths 1 through 7")
     sizes = [check_endpoints(n) for n in range(5)]
     assert sizes == [2, 4, 16, 256, 65536]
-    print("Proposition 15, interior sizes 0 to 4, S, R and I:", *sizes,
+    print("Proposition 17, interior sizes 0 to 4, full searches, arbitrary searches and patches:", *sizes,
           "total", sum(sizes))
     print("Cover targets", covered, "DNF reduction cases", totals,
           "positive row tables surviving the pretest", positive)

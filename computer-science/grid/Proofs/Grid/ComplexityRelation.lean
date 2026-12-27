@@ -1,6 +1,6 @@
 import Grid.ComplexityRow
 
-/-! # Appendix A. A relation between a row pattern and two finite supports -/
+/-! # Section 7. A relation between a row pattern and two finite supports -/
 namespace Grid.Complexity.Row
 open Finset
 variable {n : ℕ} {u : Point} {A B T : Finset Point}

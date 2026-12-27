@@ -2,7 +2,7 @@ import Grid.IsolationCountsWidth
 import Grid.IsolationLongWeights
 
 /-!
-# Width of powers, products and partial sums for Proposition 9
+# Width of powers, products and partial sums for Proposition 11
 -/
 
 namespace Grid.Differences

@@ -1,7 +1,7 @@
 import Grid.ComplexityGridSAT
 import Grid.ComplexityRowCover
 
-/-! # Appendix A. A table-to-table reduction on finite grids
+/-! # Section 7.3. A table-to-table reduction on finite grids
 
 The input DNF uses the same positive and negative supports as the grid
 recognition tests. The map on accepted supports inserts the two endpoints

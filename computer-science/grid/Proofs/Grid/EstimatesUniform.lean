@@ -1,7 +1,7 @@
 import Grid.EstimatesTransverse
 
 /-!
-# Appendix C.1. From the finite counting decomposition to Theorem 10
+# Appendix C.1. From the finite counting decomposition to Theorem 12
 
 Counts in this file are divided by 2^n (v, i) or 3^n (a, r, g).
 The decomposition is an explicit hypothesis. Its summands and the exponents
@@ -101,7 +101,7 @@ structure Uniform (N t : ℕ) (c : Counts) (Ei Er : ℚ) : Prop where
   searchError : 0 ≤ Er ∧ Er < 20*beta^N
   row : t = 1 → Ei = 0 ∧ Er = 0
 
-/-- The arithmetic implication in Theorem 10, with the dimension-free
+/-- The arithmetic implication in Theorem 12, with the dimension-free
 constants of Appendix C.1. -/
 theorem uniform_of_decomposition {n t : ℕ} {c : Counts}
     (hn : 2 ≤ n+1) (ht : 1 ≤ t) (d : Decomposition n t c) :

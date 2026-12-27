@@ -2,7 +2,7 @@ import Grid.ComplexityGridMin
 import Mathlib.Tactic.Ring
 
 /-!
-# Appendix A. Polynomially bounded projections and reduction closure
+# Section 7.2. Polynomially bounded projections and reduction closure
 
 Each layout has two size parameters. A payload has an injective bit encoding
 on a finite address set. For fixed dimensions a projection fills every

@@ -86,7 +86,7 @@ theorem unit_overlap (n : ι → ℤ) (i : ι) :
     · simp [hk,step]; omega
     · simpa [step,hk] using mem_screen.mp hx k
 
-theorem theorem6_boundary (hn : ∀ k, 1 ≤ n k) (hi : ∀ j, n j ≤ n i) :
+theorem theorem8_boundary (hn : ∀ k, 1 ≤ n k) (hi : ∀ j, n j ≤ n i) :
     BoundaryBound (screen n) ((screen n).card / (n i).toNat) ∧
     ∃ z, z ≠ 0 ∧ (screen n).card / (n i).toNat +
       (screen n ∩ shift (screen n) z).card = (screen n).card := by

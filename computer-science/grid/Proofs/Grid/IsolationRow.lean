@@ -2,7 +2,7 @@ import Grid.IsolationIntersections
 import Grid.IsolationLong
 
 /-!
-# Appendix B. Exact row counts
+# Section 5.2. Exact row counts
 
 A row can have any number of extra unit axes. The variable N in this
 file denotes its diameter, so the number of cells is N+1.
@@ -69,7 +69,7 @@ theorem spanning_rod (i : ι) (j : ℕ) :
 
 theorem figures_count (i : ι) (N : ℕ) :
     (figures (axes ι) (screen (rod i N))).card = 2^N := by
-  rw [theorem8_v,row_sum]
+  rw [theorem10_figures,row_sum]
   induction N with
   | zero => simp [H_rod i 0 2 (by decide)]
   | succ N ih =>
@@ -83,7 +83,7 @@ theorem dictionaries_count (i : ι) (N : ℕ) :
 
 theorem patches_count (i : ι) (N : ℕ) :
     (patches (rod i N)).card = 2^(N+2)-2 := by
-  rw [theorem8_i,row_sum]
+  rw [theorem10_patches,row_sum]
   simp only [rod_volume]
   induction N with
   | zero => norm_num
@@ -104,7 +104,7 @@ theorem full_sum (i : ι) (N : ℕ) :
 
 theorem full_count (i : ι) (N : ℕ) :
     (fullSearches (screen (rod i N))).card = 2*3^N := by
-  rw [theorem8_a,row_sum,full_sum]
+  rw [theorem10_full,row_sum,full_sum]
 
 theorem figure_search_count (i : ι) (N : ℕ) :
     (figures (axes ι) (screen (rod i N)) ∩ searches (screen (rod i N))).card =
@@ -115,7 +115,7 @@ theorem figure_search_count (i : ι) (N : ℕ) :
 
 theorem good_double (i : ι) (N : ℕ) :
     2*(good (screen (rod i N))).card = 3^N+1 := by
-  rw [theorem8_g,row_sum]
+  rw [theorem10_good,row_sum]
   simp only [spanning_rod]
   induction N with
   | zero => norm_num
@@ -130,13 +130,13 @@ theorem good_count (i : ι) (N : ℕ) :
 theorem search_sum (i : ι) (N : ℕ) :
     (searches (screen (rod i N))).card =
       ∑ j ∈ range (N+1), H 3 (rod i j) * (2^(N+1-j) - 1) := by
-  rw [theorem8_r,row_sum]
+  rw [theorem10_searches,row_sum]
   exact sum_congr rfl fun _ hj => by rw [places_eq i (Nat.le_of_lt_succ (mem_range.mp hj))]
 
 theorem search_step (i : ι) (N : ℕ) :
     (searches (screen (rod i (N+1)))).card =
     2*(searches (screen (rod i N))).card + (fullSearches (screen (rod i (N+1)))).card := by
-  rw [search_sum,search_sum,theorem8_a,row_sum,sum_range_succ,
+  rw [search_sum,search_sum,theorem10_full,row_sum,sum_range_succ,
     sum_range_succ (fun j => H 3 (rod i j)),mul_sum,← add_assoc,← sum_add_distrib]
   congr 1
   · apply sum_congr rfl

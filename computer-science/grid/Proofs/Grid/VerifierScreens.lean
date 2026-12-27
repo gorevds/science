@@ -55,7 +55,7 @@ theorem represents_iff (X : Finset G) (full : Bool) (f : Address X → Bool) (bu
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {n : ι → ℤ}
 
-/-- Proposition 15, verifier part, for both dictionary families on a box.
+/-- Proposition 17, verifier part, for both dictionary families on a box.
 The bounds are in terms of table length plus the number of budget bits.
 The formula uses no oracle for validity or for the value of a search. -/
 theorem rectangular_verifier (hn : ∀ i, 1 ≤ n i) (full : Bool) (k : ℕ) :

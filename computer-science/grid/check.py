@@ -41,6 +41,10 @@ for package in manifest["packages"]:
     elif dep.name == "mathlib":
         raise SystemExit("Missing prebuilt mathlib. See README.md.")
 
+selected = re.findall(r"^#check (Grid[.][^\s]+)", Path("Statements/MainTheorems.lean").read_text(), re.M)
+if len(selected) != len(set(selected)):
+    raise SystemExit("Duplicate theorem in the public statement index.")
+
 proofs = Path("Proofs")
 sources = sorted(proofs.rglob("*.lean")) + [Path("Statements/MainTheorems.lean"), Path("audit/Audit.lean")]
 modules = {".".join(p.with_suffix("").parts[1:]): p for p in sources}
@@ -76,7 +80,7 @@ with tempfile.TemporaryDirectory(prefix="grid-lean-") as work:
         if key == "Audit" and f"Grid modules {len(modules)-2}," not in result.stdout:
             raise SystemExit(f"Audit scope mismatch\n{result.stdout}")
         if key == "MainTheorems":
-            expected = re.findall(r"^#check (Grid[.][^\s]+)", src.read_text(), re.M)
+            expected = selected
             found = re.findall(r"^(Grid[.][^\s]+)", result.stdout, re.M)
             if not expected or expected != found:
                 raise SystemExit(f"Statement scope mismatch in {src}")

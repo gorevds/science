@@ -1,7 +1,7 @@
 import Grid.ComplexityClauseRoutes
 import Grid.ComplexityTableCopy
 
-/-! # Appendix A. Hardness transfer to four finite grid problems -/
+/-! # Section 7.2. Hardness transfer to four finite grid problems -/
 
 namespace Grid.Complexity.Projection
 open Finset ThreeSAT Row Succinct

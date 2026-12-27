@@ -105,25 +105,25 @@ theorem lower_estimate (hn : ∀ j, 1 ≤ n j) (i : ι) {a : ℚ} (ha : 0 < a) :
   exact ⟨sum_nonneg fun D _ => hw D, (sum_le_sum_of_subset_of_nonneg hf
     (fun D _ _ => hw D)).trans (escaped_mass hn i (zero_box hn) ha zero_le_one)⟩
 
-theorem theorem10_v (hn : ∀ j, 1 ≤ n j) (i : ι) (hN : 2 ≤ (n i).toNat) :
+theorem theorem12_figures (hn : ∀ j, 1 ≤ n j) (i : ι) (hN : 2 ≤ (n i).toNat) :
     let V := ((figures (axes ι) (screen n)).card : ℚ) / 2^volume n;
     -(1/2:ℚ)^(n i).toNat ≤ V - (1-lam (area n i)) ∧ V - (1-lam (area n i)) ≤ 0 := by
   have h := lower_estimate hn i (by norm_num : (0:ℚ) < 1)
   have e := faceBudget_le hN (activeAxes n i).card (by norm_num : (0:ℚ) ≤ 1/2)
     (by norm_num [beta])
   dsimp only [lam]
-  rw [proposition7_figures]
+  rw [window_count_figures]
   simp only [show (1:ℚ)+1=2 by norm_num, one_pow, sum_const, nsmul_eq_mul, mul_one] at h
   constructor <;> linarith only [h.1,h.2,e]
 
-theorem theorem10_a (hn : ∀ j, 1 ≤ n j) (i : ι) (hN : 2 ≤ (n i).toNat) :
+theorem theorem12_full (hn : ∀ j, 1 ≤ n j) (i : ι) (hN : 2 ≤ (n i).toNat) :
     let A := ((fullSearches (screen n)).card : ℚ) / 3^volume n;
     -(1/3:ℚ)^(n i).toNat ≤ A - (1-mu (area n i)) ∧ A - (1-mu (area n i)) ≤ 0 := by
   have h := lower_estimate hn i (by norm_num : (0:ℚ) < 2)
   have e := faceBudget_le hN (activeAxes n i).card (by norm_num : (0:ℚ) ≤ 1/3)
     (by norm_num [beta])
   dsimp only [mu]
-  rw [proposition7_full (axes ι)]
+  rw [window_count_full (axes ι)]
   push_cast
   simp only [show (2:ℚ)+1=3 by norm_num] at h
   constructor <;> linarith only [h.1,h.2,e]

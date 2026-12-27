@@ -1,6 +1,6 @@
 import Grid.EstimatesDeletion
 
-/-! # Corollary 12. Identifying the three samples of searches -/
+/-! # Corollary 14. Identifying the three samples of searches -/
 
 namespace Grid.Estimates
 open Finset

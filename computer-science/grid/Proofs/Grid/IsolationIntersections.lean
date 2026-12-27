@@ -34,7 +34,7 @@ theorem figure_search_iff (ha : A ∈ shapes (axes ι) (screen n)) :
     figure (screen n) A ∈ searches (screen n) ↔ sides A = n := by
   obtain ⟨ne,_,v,hv⟩ := mem_shapes.mp ha
   have he := (fits_iff ne).mp hv
-  have h := theorem5 (axes ι) (nonempty_shift.mpr ne) he
+  have h := proposition5 (axes ι) (nonempty_shift.mpr ne) he
   rw [figure_eq ne,fits_shift ne,shift_card,one_shift_iff ha] at h
   exact mem_searches.trans h
 
@@ -95,7 +95,7 @@ theorem card_figure_searches (hn : ∀ i, 1 ≤ n i) :
 theorem rectangle_good (n : ι → ℤ) :
     (dictionaries (axes ι) (screen n) ∩ searches (screen n)).card =
       ∑ A ∈ shapes (axes ι) (screen n), 2^((hull A).card - A.card) := by
-  rw [good_eq,proposition7_good (axes ι)]
+  rw [good_eq,window_count_good (axes ι)]
   apply sum_congr rfl
   intro A ha
   obtain ⟨ne,_,hf⟩ := mem_shapes.mp ha

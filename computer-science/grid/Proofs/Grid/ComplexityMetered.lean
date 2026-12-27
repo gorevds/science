@@ -88,7 +88,7 @@ theorem charged_result (n : ι → ℤ) (m : Mode) (f : Finset (Finset (ι → �
     · have hh := mt (prepare_guard n m L H).mpr h
       simp [prepare,h,hh]
 
-theorem proposition13_metered (hx : (screen n).Nonempty) (hf : ∀ F ∈ f, F ⊆ screen n)
+theorem proposition15_metered (hx : (screen n).Nonempty) (hf : ∀ F ∈ f, F ⊆ screen n)
     (m : Mode) :
     let result := charged n m f
     (result.1.isSome = true ↔ f ∈ family n m) ∧

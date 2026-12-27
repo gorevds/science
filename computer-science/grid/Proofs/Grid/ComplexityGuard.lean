@@ -1,7 +1,7 @@
 import Grid.Complexity
 
 /-!
-# Appendix A. Proposition 15
+# Section 7.3. Proposition 17
 
 Reduction from Min-DNF on explicit truth tables. Both directions preserve the
 threshold, including k = 0 and zero interior variables. No restriction is
@@ -158,7 +158,7 @@ theorem dictionary_to_dnf (f : FunctionOn m) (k : ℕ)
     simpa [guarded,bothEnds] using hp (surround true x)
   exact hh.trans (exists_congr fun j => (p j).reduce (hb j) x)
 
-theorem proposition15_reduction (f : FunctionOn m) (k : ℕ) (hm : mode ≠ .I) :
+theorem proposition17_reduction (f : FunctionOn m) (k : ℕ) (hm : mode ≠ .I) :
     Dictionary mode (guarded f) k ↔ DNF f k :=
   ⟨dictionary_to_dnf f k,dnf_to_dictionary f k hm⟩
 

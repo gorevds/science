@@ -3,7 +3,7 @@ import Grid.ComplexityTwoSAT
 import Grid.Shapes
 
 /-!
-# Appendix A. Certificates on a general finite screen
+# Section 7.3. Certificates on a general finite screen
 
 A rule may have arbitrary offsets. Translate one occurrence into the
 screen before storing the rule. Two subsets of the screen and one subset

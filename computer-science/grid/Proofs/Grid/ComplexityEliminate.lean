@@ -1,7 +1,7 @@
 import Grid.ComplexityTwoSAT
 
 /-!
-# Appendix A. A decision procedure for the SAT tests
+# Section 7.2. A decision procedure for the SAT tests
 
 Each term is a forbidden partial assignment. Projection onto the remaining
 variables keeps the clauses not using x and forbids every pair of residual

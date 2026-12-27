@@ -2,7 +2,7 @@ import Grid.IsolationIntersections
 import Mathlib.Tactic.Tauto
 
 /-!
-# Appendix B. Joint membership table
+# Supplement to Section 5. Joint membership table
 
 Rows are labeled by the five bits in the paper, in order V, MV, I, S, R.
 The subtraction in each reported count is a subtraction of naturals

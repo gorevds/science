@@ -1,6 +1,6 @@
 import Grid.RouterFlat
 
-/-! Uniform reductions in Appendix A. A program reads the dimensions,
+/-! Uniform reductions in Section 7. A program reads the dimensions,
 the payload length and one output address. It constructs the two output
 dimensions, the output length and the code for the output bit. This
 rules out any advice depending on the dimensions. -/

@@ -40,7 +40,7 @@ theorem sample_fraction (o : Anchor G) (hx : 1 < X.card)
     {t : ℕ} (ht : BoundaryBound X t) :
     ((sample X ∩ good X).card:ℚ)/(sample X).card < (1/2:ℚ)^t := by
   have hs : 0 < (sample X).card := lt_of_lt_of_le (by omega) (sample_size hx)
-  have he := theorem6 o hx ht
+  have he := theorem8 o hx ht
   have hu : 2^t * (sample X ∩ good X).card < (sample X).card := by
     have hh : (2:ℕ)^t ≤ 1+2^(t+1) := (Nat.pow_le_pow_right (by decide) (Nat.le_succ t)).trans (Nat.le_add_left _ _)
     exact lt_of_le_of_lt (Nat.mul_le_mul_right _ hh) he

@@ -9,7 +9,7 @@ variable {d : ℕ} {n : Fin d → ℤ}
 
 theorem strip_counts (hn : ∀ j, 1 ≤ n j) (l : Fin d) (hN : 2 ≤ (n l).toNat) :
     Strips (n l).toNat (area n l) (counts n) := by
-  obtain ⟨_,_,u⟩ := theorem10 hn l hN
+  obtain ⟨_,_,u⟩ := theorem12 hn l hN
   have ht := area_pos (mem_screen.mpr fun i => ⟨hn i,le_rfl⟩) l
   exact strips ht u (corner hn) (class_counts n).2.2 (by dsimp only [counts]; positivity)
 
@@ -33,7 +33,7 @@ noncomputable def faceData (hn : ∀ j, 1 ≤ n j) (l : Fin d) (hl : ∀ j, n j 
 
 /-- Uniform in the side lengths beyond the explicit threshold t ≥ d.
 The power exponent is the ceiling of (2−1/N)t. -/
-theorem corollary11 (hn : ∀ j, 1 ≤ n j) (l : Fin d) (hl : ∀ j, n j ≤ n l)
+theorem corollary13 (hn : ∀ j, 1 ≤ n j) (l : Fin d) (hl : ∀ j, n j ≤ n l)
     (hN : 2 ≤ (n l).toNat) (ht : d ≤ area n l) :
     let c := counts n
     let e := exponent (n l).toNat (area n l)
@@ -43,7 +43,7 @@ theorem corollary11 (hn : ∀ j, 1 ≤ n j) (l : Fin d) (hl : ∀ j, n j ≤ n l
   have D := faceData hn l hl hN ht
   exact ⟨fun _ => first_correction D,partial_correction D⟩
 
-theorem corollary12 (hn : ∀ j, 1 ≤ n j) (l : Fin d) (hl : ∀ j, n j ≤ n l)
+theorem corollary14 (hn : ∀ j, 1 ≤ n j) (l : Fin d) (hl : ∀ j, n j ≤ n l)
     (hN : 2 ≤ (n l).toNat) (ht : d ≤ area n l) :
     let c := counts n
     let S := faceSum (area n) (1/3)

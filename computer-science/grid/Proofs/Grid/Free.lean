@@ -89,7 +89,7 @@ theorem corner (hn : ∀ j, 1 ≤ n j) : 2/3 ≤ (counts n).a := by
     subst x
     exact hit_shape ⟨0,hx⟩ (fun j => mem_hit.mpr ⟨hs,0,hx,mem_filter.mpr ⟨hs hx,rfl⟩⟩) hs
   have e : (counts n).a = ∑ D ∈ shapes (axes ι) (screen n), w D := by
-    simp [counts,proposition7_full (axes ι),w,weight,box_card,sum_div]
+    simp [counts,window_count_full (axes ι),w,weight,box_card,sum_div]
   rw [e,← he]
   exact sum_le_sum_of_subset_of_nonneg hs (fun D _ _ =>
     wt_nonneg (by norm_num) zero_le_one (by positivity) _ _)

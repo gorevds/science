@@ -2,7 +2,7 @@ import Grid.IsolationCountsSweep
 import Grid.Enumeration
 
 /-!
-# Proposition 9 with the precise masks and counts of Theorem 8
+# Proposition 11 with the precise masks and counts of Theorem 10
 
 The transforms operate on integer arrays. Conversion from nonnegative
 lengths to the signed coordinates of the screen does not change any mask.
@@ -91,21 +91,21 @@ theorem computedG_eq (hh : h ∈ screen n) : computedG n h = spanningBlack h := 
 
 /-- The five counts obtained by the two integral transforms c = 2,3 and
 the separately scaled transform for the spanning black supports. -/
-theorem proposition9_counts (n : ι → ℤ) :
+theorem proposition11_counts (n : ι → ℤ) :
     (figures (axes ι) (screen n)).card = ∑ h ∈ screen n, computedH n h 2 ∧
     (patches n).card = ∑ h ∈ screen n, 2^volume h ∧
     (fullSearches (screen n)).card = ∑ h ∈ screen n, computedH n h 3 ∧
     (searches (screen n)).card =
       ∑ h ∈ screen n, computedH n h 3 * (2^places n h - 1) ∧
     (good (screen n)).card = ∑ h ∈ screen n, computedG n h := by
-  refine ⟨?_,theorem8_i n,?_,?_,?_⟩
-  · rw [theorem8_v]
+  refine ⟨?_,theorem10_patches n,?_,?_,?_⟩
+  · rw [theorem10_figures]
     exact sum_congr rfl fun _ hh => (computedH_eq _ (by decide) hh).symm
-  · rw [theorem8_a]
+  · rw [theorem10_full]
     exact sum_congr rfl fun _ hh => (computedH_eq _ (by decide) hh).symm
-  · rw [theorem8_r]
+  · rw [theorem10_searches]
     exact sum_congr rfl fun _ hh => by rw [computedH_eq _ (by decide) hh]
-  · rw [theorem8_g]
+  · rw [theorem10_good]
     exact sum_congr rfl fun _ hh => (computedG_eq hh).symm
 
 end Grid.Differences

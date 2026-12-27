@@ -1,7 +1,7 @@
 import Grid.Boxes
 import Grid.Dual
 
-/-! Theorem 8. Count normalized masks of exact sides. A nonempty mask
+/-! Theorem 10. Count normalized masks of exact sides. A nonempty mask
 with s occupied cells admits (c - 1)^s choices of nonempty labels. -/
 namespace Grid
 open Finset
@@ -68,25 +68,25 @@ theorem fits_card (hh : h ∈ screen n) (hd : D ∈ masks h) :
   rw [masks_eq_fiber hh,mem_filter] at hd
   rw [shape_fits hd.1,hd.2,screen_card,places]
 
-theorem theorem8_v (n : ι → ℤ) :
+theorem theorem10_figures (n : ι → ℤ) :
     (figures (axes ι) (screen n)).card = ∑ h ∈ screen n, H 2 h := by
-  rw [proposition7_figures]
+  rw [window_count_figures]
   simpa [H] using sum_shapes n (fun _ => 1)
 
-theorem theorem8_a (n : ι → ℤ) :
+theorem theorem10_full (n : ι → ℤ) :
     (fullSearches (screen n)).card = ∑ h ∈ screen n, H 3 h := by
-  rw [proposition7_full (axes ι)]
+  rw [window_count_full (axes ι)]
   exact sum_shapes n (fun D => 2^D.card)
 
-theorem theorem8_r (n : ι → ℤ) :
+theorem theorem10_searches (n : ι → ℤ) :
     (searches (screen n)).card = ∑ h ∈ screen n, H 3 h * (2^places n h - 1) := by
-  rw [proposition7_search (axes ι), sum_shapes]
+  rw [window_count_search (axes ι), sum_shapes]
   apply sum_congr rfl
   intro h hh
   rw [H,sum_mul]
   exact sum_congr rfl fun D hd => by rw [fits_card hh hd]
 
-theorem theorem8_dual (n : ι → ℤ) :
+theorem theorem10_dual (n : ι → ℤ) :
     (searches (screen n)).card = ∑ h ∈ screen n, H 2 h * (3^places n h - 1) := by
   rw [dual_count (axes ι),sum_shapes]
   apply sum_congr rfl
@@ -94,9 +94,9 @@ theorem theorem8_dual (n : ι → ℤ) :
   rw [H,sum_mul]
   exact sum_congr rfl fun D hd => by simp [fits_card hh hd]
 
-theorem theorem8_g (n : ι → ℤ) :
+theorem theorem10_good (n : ι → ℤ) :
     (good (screen n)).card = ∑ h ∈ screen n, spanningBlack h := by
-  rw [proposition7_good (axes ι),sum_shapes]
+  rw [window_count_good (axes ι),sum_shapes]
   apply sum_congr rfl
   intro h hh
   apply sum_congr rfl
@@ -109,7 +109,7 @@ theorem theorem8_g (n : ι → ℤ) :
 noncomputable def patches (n : ι → ℤ) :=
   (screen n).biUnion (fun h => byMask (screen n) (box h) true)
 
-theorem theorem8_i (n : ι → ℤ) :
+theorem theorem10_patches (n : ι → ℤ) :
     (patches n).card = ∑ h ∈ screen n, 2^volume h := by
   unfold patches
   rw [card_biUnion]

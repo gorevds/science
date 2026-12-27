@@ -2,10 +2,10 @@
 
 ## Computer science
 
-### [Template Recovery and Translation Invariance on Finite Grids](computer-science/grid)
+### [Binary Template Searches on Finite Grids](computer-science/grid)
 
-Dmitrii Gorev and Alexey Dolotov · 25 December 2026
+Dmitrii Gorev and Alexey Dolotov
 
-Can one recover a binary template and all its allowed positions from the images it accepts? The lightest and heaviest accepted images suffice. The Lean proofs also cover minimum DNFs, translation invariance, exact counts and asymptotic estimates.
+Which images determine both a template and its allowed positions? The lightest and heaviest accepted images suffice. The paper characterizes translation invariance, counts distinct searches and classifies recognition and minimization problems. Lean 4 proofs accompany all 18 numbered results.
 
 [PDF](computer-science/grid/paper/grid.pdf) · [TeX](computer-science/grid/paper/main.tex) · [Statement index](computer-science/grid/STATEMENTS.md) · [Build and verification](computer-science/grid/README.md#checking-the-proofs)

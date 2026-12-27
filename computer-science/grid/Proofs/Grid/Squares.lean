@@ -1,6 +1,6 @@
 import Grid.Asymptotic
 import Grid.EstimatesConsequences
-/-! Specialization of Corollary 12 and first-order sharpness on a square. -/
+/-! Specialization of Corollary 14 and first-order sharpness on a square. -/
 namespace Grid
 open Estimates Finset
 namespace Rectangles

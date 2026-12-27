@@ -158,7 +158,7 @@ theorem singleton_search (hx : X.Nonempty) (he : E ⊆ X) :
       by_contra he'
       exact disjoint_left.mp hb (mem_sdiff.mpr ⟨hs hd,he'⟩) hd) ma
 
-theorem theorem5 (o : Anchor G) (hu : U.Nonempty) (hs : U ⊆ X) :
+theorem proposition5 (o : Anchor G) (hu : U.Nonempty) (hs : U ⊆ X) :
     IsSearch X (figure X U) ↔ (fits X U).card = 1 := by
   have hx := hu.mono hs
   have cf : (figure X U).card = (fits X U).card :=

@@ -68,7 +68,7 @@ theorem B_pos (j : ℕ) : 0 < R.B j :=
 theorem samples : Equivalent R.valid R.S ∧ Equivalent R.movable (fun j => 2*R.B j) ∧
     Equivalent R.multiple R.S := by
   have he (j : ℕ) (h : max 2 d ≤ R.width j) :=
-    corollary12 (R.pos j) (R.axis j) (R.longest j) (R.length (le_of_max_le_left h))
+    corollary14 (R.pos j) (R.axis j) (R.longest j) (R.length (le_of_max_le_left h))
       (le_of_max_le_right h)
   exact ⟨relative_decay R.growth (samplesK_pos d) (d:=max 2 d)
     (fun j _ => R.S_pos j) (fun j hj => (he j hj).1),

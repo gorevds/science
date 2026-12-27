@@ -94,7 +94,7 @@ theorem representable_patches (n : ι → ℤ) :
 theorem card_representable_patches (n : ι → ℤ) :
     (dictionaries (axes ι) (screen n) ∩ patches n).card =
       (figures (axes ι) (screen n)).card := by
-  rw [representable_patches,proposition7_figures]
+  rw [representable_patches,window_count_figures]
   apply card_image_of_injOn
   intro A ha B hb eq
   exact patch_unique (shape_bounds ha)

@@ -2,7 +2,7 @@ import Grid.EstimatesFaces
 import Grid.EstimatesStrips
 
 /-!
-# Appendix C.3 and Corollary 11
+# Appendix C.3 and Corollary 13
 
 The finite error inequalities here use explicit constants depending only
 on the dimension. Counts use the normalization from EstimatesUniform.
@@ -124,7 +124,7 @@ theorem normalization {g y : ℚ} (hg : 0 ≤ g) (hy : 0 < y) (h : g ≤ y) :
   rw [hh,abs_mul,abs_of_nonneg (div_nonneg hg hy.le)]
   exact mul_le_of_le_one_left (abs_nonneg _) ((div_le_one hy).mpr h)
 
-/-- First formula of Corollary 11, uniformly for the entire interval a ≤ y ≤ r. -/
+/-- First formula of Corollary 13, uniformly for the entire interval a ≤ y ≤ r. -/
 theorem first_correction (D : FaceData N t f c gx) {y : ℚ} (ha : c.a ≤ y)
     (hr : y ≤ c.r) : |1-c.g/y-2*faceSum f beta| ≤ errG d * rho (exponent N t) := by
   have hy : 0 < y := lt_of_lt_of_le (by norm_num) (D.corner.trans ha)
@@ -138,7 +138,7 @@ theorem first_correction (D : FaceData N t f c gx) {y : ℚ} (ha : c.a ≤ y)
       c.g-c.g/y + (1-c.g-2*faceSum f beta) by ring]
   exact abs_add _ _
 
-/-- Second formula of Corollary 11. Both factors in the correction for
+/-- Second formula of Corollary 13. Both factors in the correction for
 the denominator are of order 3⁻ᵗ, giving order 3⁻²ᵗ. -/
 theorem partial_correction (D : FaceData N t f c gx) :
     |(c.r-c.a)/c.r - 2*faceSum f (1/3)| ≤ errP d * mu (exponent N t) := by

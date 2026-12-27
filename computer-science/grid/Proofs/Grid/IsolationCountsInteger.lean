@@ -51,10 +51,10 @@ theorem integer_black (n : ℕ) (h : ι → ℕ) (pos : ∀ i, 0 < h i)
     exact le_trans (Finset.prod_le_prod' (fun i _ => hx i)) le
   have final := scaled_passes univ.toList n (inputG n)
     (fun x => (3/2:ℚ)^(∏ i, x i) - 1) h initial
-  rw [proposition9 (3/2 : ℚ) h pos] at final
+  rw [proposition11 (3/2 : ℚ) h pos] at final
   apply (show Function.Injective (fun i : ℤ => (i : ℚ)) from Int.cast_injective)
   dsimp only
-  rw [final,Int.cast_mul,Int.cast_pow,Int.cast_ofNat,Int.cast_natCast,proposition9_black]
+  rw [final,Int.cast_mul,Int.cast_pow,Int.cast_ofNat,Int.cast_natCast,proposition11_black]
   rw [← mul_assoc,← pow_add,Nat.sub_add_cancel le]
 
 theorem spanning_iff {h : ι → ℕ} {U : Finset (ι → ℤ)} :

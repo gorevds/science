@@ -1,6 +1,6 @@
 import Grid.ComplexityProjection
 
-/-! # Appendix A. Explicit output indices and wires for the 3-CNF gadget
+/-! # Section 7.2. Explicit output indices and wires for the 3-CNF gadget
 
 A literal is recorded by its incidence vector over the signed variables.
 A clause has three slots. In the output each triple lists the three

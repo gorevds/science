@@ -114,7 +114,7 @@ theorem numerator_bound (d : ℕ) :
     (sample (screen (side d)) ∩ good (screen (side d))).card ≤
       (volume (side d) - 1) * 3^width d := by
   have he := sample_numerator (positive d)
-  rw [theorem8_g,← add_sum_erase _ _ (full d),add_comm] at he
+  rw [theorem10_good,← add_sum_erase _ _ (full d),add_comm] at he
   rw [Nat.add_left_cancel he]
   have hh := sum_le_card_nsmul ((screen (side d)).erase (side d)) spanningBlack (3^width d)
     (fun h hj => (spanning_le h).trans (Nat.pow_le_pow_right (by decide)

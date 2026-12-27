@@ -1,7 +1,7 @@
 import Grid.EstimatesCorrections
 
 /-!
-# Corollary 12. Quantitative versions of the three equivalent masses
+# Corollary 14. Quantitative bounds for the three masses in fixed dimension
 
 The two restrictions have a common numerator. Its lower estimate uses
 the sum of single-layer contributions restricted to the non-unit axes.
@@ -28,7 +28,7 @@ theorem face_scale {z : ℚ} (hz : 0 ≤ z) (hz' : z ≤ beta)
   exact mul_le_mul (pow_le_pow_left hz hz' _) (faceSum_range D.faces D.oneFace hz
     (hz'.trans betaLt.le)).1 (pow_nonneg hz _) (pow_nonneg betaPos.le _)
 
-/-- The last estimate of Corollary 12, before division. -/
+/-- Fixed-dimension specialization of the last mass in Corollary 14. -/
 theorem many_placements (D : FaceData N t f c gx) :
     |c.r-1+mu (N*t)-faceSum f (1/3)| ≤
       samplesK d * (rho (t/2)*faceSum f (1/3)) := by

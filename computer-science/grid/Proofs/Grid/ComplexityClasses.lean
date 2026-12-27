@@ -1,7 +1,7 @@
 import Grid.Complexity
 
 /-!
-# Appendix A. Rigidity and whole-figure dictionaries on a row
+# Section 7. Rigidity and whole-figure dictionaries on a row
 
 The relation Trans expresses equality of the black sets after two
 nonnegative shifts, so that either direction of an integer shift is allowed.

@@ -1,7 +1,6 @@
 # Checking dictionary witnesses
 
-This development covers the verifier in Proposition 15 of Grid 15.3,
-TeX SHA-256 `ac944d8473ae4faa5f6e8e09e284e286533d8672781da3d7d29819b1aeb2e6d8`.
+This development covers the verifier in Proposition 17.
 Import `Grid.VerifierUniform` to obtain both implementations and the
 connection to the row reduction.
 
@@ -65,6 +64,4 @@ this second construction are fixed by the screen.
 
 `row_spec`, `row_bounds` and `projected` use the actual table and
 budget ports of the Min-DNF reduction. These results establish the
-verification statements above. The general definitions of uniform
-Turing-machine complexity classes, their simulation of this cost
-model and the cited completeness of Min-DNF remain external.
+verification statements above. The full [machine statement](Proofs/Grid/SingleTargets.lean) uses a separate compilation to a listed one-tape machine and proves hardness directly from such machines. The two verifier bounds here can be read independently.

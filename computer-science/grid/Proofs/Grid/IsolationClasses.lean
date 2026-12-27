@@ -66,7 +66,7 @@ theorem active_shapes (o : Anchor G) (hd : D ⊆ shapes o X) :
 
 theorem card_dictionaries (o : Anchor G) (X : Finset G) :
     (dictionaries o X).card = 2^(figures o X).card := by
-  rw [dictionaries,proposition7_figures,card_image_of_injOn,card_powerset]
+  rw [dictionaries,window_count_figures,card_image_of_injOn,card_powerset]
   intro p hp q hq e
   exact (active_shapes o (mem_powerset.mp hp)).symm.trans
     ((congrArg (Finset.image o.norm) e).trans (active_shapes o (mem_powerset.mp hq)))
@@ -112,7 +112,7 @@ theorem full_good (o : Anchor G) (X : Finset G) :
 theorem good_card (o : Anchor G) (X : Finset G) :
     (dictionaries o X ∩ fullSearches X).card =
       ∑ A ∈ shapes o X, 2^((fits X (fits X A)).card - A.card) := by
-  rw [full_good,proposition7_good o]
+  rw [full_good,window_count_good o]
 
 theorem unions_all {F : Finset (Finset (Finset G))}
     (hs : F ⊆ universeOf X) (sing : ∀ E ⊆ X, {E} ∈ F) : unions F = universeOf X := by

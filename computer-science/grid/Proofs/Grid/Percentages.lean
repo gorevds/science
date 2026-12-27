@@ -16,7 +16,7 @@ theorem sq_pos {s : ℕ} (hs : 2 ≤ s) (i : Bool) : 1 ≤ sq s i := by
 theorem hc_square (s : ℕ) {h : Bool → ℤ} (hh : h ∈ screen (sq s)) :
     Grid.H 3 h = hc 3 h := by
   have key := congrArg Int.toNat (same_H 3 (by decide) hh)
-  rw [Int.toNat_natCast,← proposition9 _ _ (pos_lengths hh),bool_order] at key
+  rw [Int.toNat_natCast,← proposition11 _ _ (pos_lengths hh),bool_order] at key
   simp only [Fintype.prod_bool] at key
   exact key.symm
 
@@ -88,7 +88,7 @@ def goodCount (s : ℕ) := total s (black s)
 theorem square_counts (s : ℕ) :
     (searches (screen (sq s))).card = allCount s ∧
     (good (screen (sq s))).card = goodCount s := by
-  rw [theorem8_r,theorem8_g,allCount,goodCount,total_sum,total_sum]
+  rw [theorem10_searches,theorem10_good,allCount,goodCount,total_sum,total_sum]
   refine ⟨sum_congr rfl fun h hh => ?_,sum_congr rfl fun _ hh => black_square s hh⟩
   rw [hc_square s hh]
   simp [places,volume,Fintype.prod_bool,sq,dims,starts]
@@ -102,24 +102,24 @@ def Report (s a b p k : ℕ) :=
   Rounded (goodCount s - black s (sq s)) (allCount s + 1 - 3^(s*s)) p 100
 
 set_option maxRecDepth 8192 in
-theorem table3 : Report 3 2927 2287 1160 1000 := by
+theorem squareSide3 : Report 3 2927 2287 1160 1000 := by
   unfold Report Rounded
   decide
 
 
 set_option maxRecDepth 8192 in
-theorem table4 : Report 4 4546 1667 2828 1000 := by
+theorem squareSide4 : Report 4 4546 1667 2828 1000 := by
   unfold Report Rounded
   decide
 
 set_option maxRecDepth 8192 in
-theorem table8 : Report 8 8556 1733 8213 10000 := by
+theorem squareSide8 : Report 8 8556 1733 8213 10000 := by
   unfold Report Rounded
   decide
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 1500000 in
-theorem table16 : Report 16 9939 7595 9924 10000000 := by
+theorem squareSide16 : Report 16 9939 7595 9924 10000000 := by
   unfold Report Rounded
   decide
 
